@@ -13,6 +13,7 @@
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -44,7 +45,7 @@
         <h2 id="catalog-title">Les smartphones</h2>
       </div>
 
-      <section class="controls hidden" aria-label="Filtres et recherche des produits">
+      <section class="controls" aria-label="Filtres et recherche des produits">
         <div class="control-group">
           <label for="sort-products">Trier les produits</label>
           <select id="sort-products" name="sort">
@@ -60,6 +61,7 @@
         <fieldset class="control-group brand-filter">
           <legend>Filtrer par marque</legend>
           <div class="brand-options flex flex-wrap">
+            <label><input type="radio" name="brand" value="Tous">Tous</label>
             <label><input type="radio" name="brand" value="Samsung"> Samsung</label>
             <label><input type="radio" name="brand" value="Apple"> Apple</label>
             <label><input type="radio" name="brand" value="Vivo"> Vivo</label>
@@ -86,13 +88,13 @@
         <!-- Les cartes produits seront ajoutées ici par JavaScript -->
 
         <!-- Exemple final carte produit à intégrer avec JS -->
-        <article class="product-card">
+       <!--  <article class="product-card">
           <a href="product.html" class="product-link">
             <div class="product-image">
               <img src="data/smartphones/media/iphone-5s/thumbnail.webp" alt="iPhone 5s, vue de face">
 
             </div>
-            <div class="product-info">
+             <div class="product-info">
               <p class="product-brand">Apple</p>
               <h3>iPhone 5s</h3>
               <p class="product-description">L’iPhone 5s est un smartphone classique, réputé pour son format compact et
@@ -104,15 +106,15 @@
               </div>
               <p class="product-price">199,99 €</p>
             </div>
-          </a>
-          <!-- Boutton des favoris -->
+          </a>-->
+          <!-- Boutton des favoris
           <div class="favorite-button-wrapper hidden">
             <button class="favorite-button" type="button" aria-label="Ajouter iPhone 5s aux favoris">
               <i class="fa-regular fa-heart" aria-hidden="true"></i>
               <i class="fa-solid fa-heart hidden" aria-hidden="true"></i>
             </button>
           </div>
-        </article>
+        </article> -->
       </section>
     </section>
   </main>
