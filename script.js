@@ -1,3 +1,4 @@
+let favorites = []
 const folderName = "smartphones";
 let products;
 fetch(`data/${folderName}/products.json`)
@@ -6,7 +7,9 @@ fetch(`data/${folderName}/products.json`)
     console.log(data);
     products = data.products;
     createProductCard(data.products)
-    favoris(data.favoris)
+   
+    trierParBarre(data.price)
+    filtreSearch(data.title)
     // Ecrivez ici le code à exécuter pour afficher les produits dans la page HTML
     // je recupere la liste déroulante qui permet de filtrer par categorie
     let categorieFilter = document.querySelectorAll(".control-group.brand-filter input")
@@ -16,9 +19,14 @@ fetch(`data/${folderName}/products.json`)
         let produits = trierParCategorie(data.products, catego.value)
         // console.log("j'ao choisi ",catego)
        createProductCard(produits)
-      })
-
+      });
+let categorieFilter1 = document.getElementById("sort-products")
+    categorieFilter1.addEventListener("change", () => {
+      let products1 = trierParPrixCroissantDecroissant(data.products, categorieFilter1.value)
+      createProductCard(products1)
+    })
     });
+
 
   })
 
@@ -33,7 +41,7 @@ function createProductCard(products) {
   products.forEach(product => {
     // Je construit le template en injectant la donnée
     let template = `<article class="product-card">
-          <a href="product.html" class="product-link">
+          <a href="product.html?id=${product.id}" class="product-link">
             <div class="product-image">
               <img src="${product.images[0]}" alt="">
 
@@ -49,8 +57,8 @@ function createProductCard(products) {
               <p class="product-price">${product.price} €</p>
             </div>
           </a>
-                    <div class="favorite-button-wrapper hidden">
-            <button class="favorite-button" type="button" aria-label="Ajouter ${product.title} aux favoris">
+                    <div  class="favorite-button-wrapper hidden">
+            <button data-lucia="${product.id}" class="favorite-button" type="button" aria-label="Ajouter ${product.title} aux favoris">
               <i class="fa-regular fa-heart" aria-hidden="true"></i>
               <i class="fa-solid fa-heart hidden" aria-hidden="true"></i>
             </button>
@@ -59,8 +67,9 @@ function createProductCard(products) {
 `
     // Je l'envoie dans le document là où je souhaite l'afficher
     section.innerHTML += template
+    
   })
-
+    favoris();
 
 }
 
@@ -68,6 +77,15 @@ function favoris() {
   let btnFavs = document.querySelectorAll(".favorite-button");
   btnFavs.forEach(btnFav => {
     btnFav.addEventListener("click", () => {
+
+      let id = btnFav.getAttribute("data-lucia")
+      console.log(id)
+      
+      if(favorites.includes(id)){
+        favorites.filter(e=>{return e.id !== id})
+      }else{
+        favorites.push(id)
+      }
       let idk = btnFav.closest(".product-card");
       idk.classList.toggle("is-favorite");
     })
@@ -93,3 +111,39 @@ function trierParCategorie(products, filtre) {
   }
 }
 
+function trierParPrixCroissantDecroissant(products, filtre) {
+  if (filtre === "price-ascending") {
+    return products.sort((a,b) => a.price - b.price)
+  } else if (filtre === "price-descending") {
+    return products.sort((a,b) => b.price - a.price)
+  } else if (filtre === "rating-ascending") {
+    return products.sort((a,b) => a.rating - b.rating)
+  } else if (filtre === "rating-descending") {
+    return products.sort((a,b) => b.rating - a.rating)
+  } else if (filtre === "alphabetical") {
+    return products.sort((a,b) => a.title.localeCompare(b.title,"Fr"))
+  } else {
+    return products
+  }
+}
+
+function trierParBarre(){
+  let prix = document.getElementById("max-price");
+  prix.addEventListener("input",()=>{
+    //console.log(prix.value)
+  let max = Number(prix.value);
+  let produitFiltre = products.filter((p)=> p.price <= max);
+  createProductCard(produitFiltre)
+  })
+}
+
+function filtreSearch(){
+let input = document.querySelector('input[type=search]');
+input.addEventListener("input", () => {
+  //console.log('Recherche soumise :', input.value);
+  let recherche = input.value.toLowerCase();
+  let lucia = products.filter((p)=> p.title.toLowerCase().includes(recherche)
+    );
+  createProductCard(lucia)
+})
+};
