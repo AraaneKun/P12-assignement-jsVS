@@ -12,6 +12,8 @@ fetch(`data/${folderName}/products.json`)
        // console.log(data);
         products = data.products;
         details(data);
+        tabon(data);
+        photoSwitch(data)
 // je cherche le bon tel 
 // Je récupère les parametres dans l'URL
 
@@ -30,9 +32,15 @@ function details(data){
           <img src="${tel.images[0]}" alt="${tel.title}, vue principale">
         </div>
         <div class="product-thumbnails" aria-label="Autres vues du produit">
+        
           <img src="${tel.images[0]}" alt="${tel.title}, vue 1">
+        
+        
           <img src="${tel.images[1]}" alt="${tel.title}, vue 2">
+        
+        
           <img src="${tel.images[2]}" alt="${tel.title}, vue 3">
+        
         </div>
       </section>
       
@@ -69,3 +77,36 @@ function details(data){
         }})
     }
 })
+
+function tabon(data){
+    let nav = document.querySelector(".product-breadcrumb")
+        data.products.forEach(tel=>{
+            if(productId == tel.id){
+                let template = `
+                <nav class="product-breadcrumb" aria-label="Fil d’Ariane">
+      <ol>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="index.html#produits">Smartphones</a></li>
+        <li aria-current="page">${tel.title}</li>
+      </ol>
+    </nav>`
+    nav.innerHTML += template
+            }
+        })
+}
+
+// Role : Quand je clique sur une ptite images ca change la source de la grosse image
+// Parametres : les petites et grosses photos
+// Retour : aucun
+function photoSwitch(){
+    let div1 = document.querySelector(".product-thumbnails")
+    let bigTof = document.querySelector(".product-main-image img")
+
+        div1.addEventListener("click", (e)=>{
+            if (e.target.tagName !== "IMG") return;
+
+            bigTof.src = e.target.src;
+            bigTof.alt = e.target.alt;
+
+            })  
+}
